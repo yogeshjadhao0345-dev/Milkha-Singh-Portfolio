@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "milkha-singh-portfolio",
     "public": "dist",
     "ignore": [
       "firebase.json",
