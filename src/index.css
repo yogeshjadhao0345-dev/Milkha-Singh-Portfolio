@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Athletic Stadium Palette: Deep Stadium Emerald & Olympic Track Clay on Chalk White */
+  --color-chalk: #F8F7F4;
+  --color-sand: #EFECE5;
+  --color-line: #DED9CE;
+  --color-emerald-stadium: #0B3B2E;
+  --color-emerald-deep: #07281F;
+  --color-emerald-soft: #E6F0EC;
+  --color-track: #C83E24;
+  --color-track-deep: #A4301A;
+  --color-track-tint: #FBEAE6;
+  --color-ink: #12211C;
+  --color-ink-body: #3E4D47;
+  --color-ink-muted: #64736D;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-chalk);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-chalk);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-track);
+    outline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.track-card {
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.track-card:hover {
+  transform: translateY(-2px);
+  border-color: #C7C0B2;
+  box-shadow: 0 12px 28px -12px rgba(11, 59, 46, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track-card:hover {
+    transform: none;
+  }
+}
